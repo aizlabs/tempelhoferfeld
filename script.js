@@ -1,6 +1,8 @@
 const backgroundImages = Array.from(document.querySelectorAll(".background-image"));
 const newsletterDialog = document.querySelector("#newsletter-dialog");
 const openNewsletterButton = document.querySelector("[data-open-newsletter]");
+const emailInput = document.querySelector("#email");
+const consentCheckbox = document.querySelector('[name="consent"]');
 const previousImageButton = document.querySelector("[data-prev-image]");
 const nextImageButton = document.querySelector("[data-next-image]");
 const imageDots = Array.from(document.querySelectorAll("[data-image-dot]"));
@@ -78,4 +80,32 @@ if (newsletterDialog && openNewsletterButton) {
   openNewsletterButton.addEventListener("click", () => {
     newsletterDialog.showModal();
   });
+}
+
+if (emailInput) {
+  function updateEmailValidity() {
+    emailInput.setCustomValidity("");
+
+    if (emailInput.validity.valueMissing) {
+      emailInput.setCustomValidity("Bitte gib deine E-Mail-Adresse ein.");
+    } else if (emailInput.validity.typeMismatch) {
+      emailInput.setCustomValidity("Bitte gib eine gültige E-Mail-Adresse ein.");
+    }
+  }
+
+  emailInput.addEventListener("invalid", updateEmailValidity);
+  emailInput.addEventListener("input", updateEmailValidity);
+}
+
+if (consentCheckbox) {
+  function updateConsentValidity() {
+    consentCheckbox.setCustomValidity(
+      consentCheckbox.checked
+        ? ""
+        : "Bitte bestätige, dass du gelegentliche Updates per E-Mail erhalten möchtest."
+    );
+  }
+
+  consentCheckbox.addEventListener("invalid", updateConsentValidity);
+  consentCheckbox.addEventListener("change", updateConsentValidity);
 }
