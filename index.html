@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Diese Angaben bei Bedarf vor dem Start anpassen. -->
+  <title>zuhause-am-tempelhoferfeld.de</title>
+  <meta name="description" content="Wir sind im Aufbau. Es kommen interessante Informationen. Bitte registriert euch für unseren Newsletter.">
+  <meta property="og:title" content="zuhause-am-tempelhoferfeld.de">
+  <meta property="og:description" content="Wir sind im Aufbau. Es kommen interessante Informationen. Bitte registriert euch für unseren Newsletter.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="landing-page">
+    <div class="background-images" aria-hidden="true">
+      <img class="background-image is-active" src="images/photo-1.jpg" alt="">
+      <img class="background-image" src="images/photo-2.jpg" alt="">
+      <img class="background-image" src="images/photo-3.jpg" alt="">
+    </div>
+
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>
+          Wir sind im Aufbau.<br>
+          Es kommen interessante Informationen.<br>
+          Bitte registriert euch für unseren Newsletter.
+        </h1>
+        <button class="button" type="button" data-open-newsletter>Newsletter abonnieren</button>
+      </div>
+    </section>
+
+    <div class="slideshow-controls" aria-label="Bilder wechseln">
+      <button class="control-button" type="button" data-prev-image aria-label="Vorheriges Bild">
+        <span aria-hidden="true">&larr;</span>
+      </button>
+
+      <div class="slideshow-dots" role="tablist" aria-label="Bild auswählen">
+        <button class="dot is-active" type="button" data-image-dot="0" aria-label="Bild 1 anzeigen" aria-current="true"></button>
+        <button class="dot" type="button" data-image-dot="1" aria-label="Bild 2 anzeigen"></button>
+        <button class="dot" type="button" data-image-dot="2" aria-label="Bild 3 anzeigen"></button>
+      </div>
+
+      <button class="control-button" type="button" data-next-image aria-label="Nächstes Bild">
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </main>
+
+  <dialog class="newsletter-dialog" id="newsletter-dialog" aria-labelledby="newsletter-title">
+    <form method="dialog" class="dialog-close-form">
+      <button class="icon-button" type="submit" aria-label="Formular schliessen">&times;</button>
+    </form>
+
+    <div class="dialog-content">
+      <h2 id="newsletter-title">Newsletter abonnieren</h2>
+
+      <form
+        class="signup-form"
+        name="subscribe"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        action="/success.html"
+      >
+        <input type="hidden" name="form-name" value="subscribe">
+        <p class="hidden">
+          <label>Nicht ausfüllen, wenn du ein Mensch bist: <input name="bot-field"></label>
+        </p>
+
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" type="email" name="email" required autocomplete="email" placeholder="name@beispiel.de">
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="consent" required>
+          <span>Ich möchte gelegentliche Updates per E-Mail erhalten.</span>
+        </label>
+
+        <button class="button" type="submit">Abonnieren</button>
+        <p class="privacy-text">Wir verwenden deine E-Mail nur für Updates. Du kannst dich später wieder abmelden.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
