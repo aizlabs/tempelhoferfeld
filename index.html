@@ -12,8 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <main class="landing-page">
+<body class="is-locked">
+  <main class="landing-page" inert aria-hidden="true">
     <div class="background-images" aria-hidden="true">
       <img class="background-image is-active" src="images/photo-1.jpg" alt="">
       <img class="background-image" src="images/photo-2.jpg" alt="">
@@ -47,6 +47,16 @@
       </button>
     </div>
   </main>
+
+  <div class="countdown-overlay" data-countdown-overlay role="dialog" aria-modal="true" aria-labelledby="countdown-title">
+    <div class="countdown-modal">
+      <p class="countdown-eyebrow">Demnächst verfügbar</p>
+      <h2 id="countdown-title">Die Seite wird aktiviert am</h2>
+      <p class="countdown-unlock-date" data-unlock-date></p>
+      <p class="countdown-copy">Verbleibende Zeit</p>
+      <p class="countdown-time" data-remaining-time aria-live="polite"></p>
+    </div>
+  </div>
 
   <dialog class="newsletter-dialog" id="newsletter-dialog" aria-labelledby="newsletter-title">
     <form method="dialog" class="dialog-close-form">
