@@ -6,9 +6,69 @@ const consentCheckbox = document.querySelector('[name="consent"]');
 const previousImageButton = document.querySelector("[data-prev-image]");
 const nextImageButton = document.querySelector("[data-next-image]");
 const imageDots = Array.from(document.querySelectorAll("[data-image-dot]"));
+const countdownOverlay = document.querySelector("[data-countdown-overlay]");
+const unlockDateElement = document.querySelector("[data-unlock-date]");
+const remainingTimeElement = document.querySelector("[data-remaining-time]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const countdownUnlockAt = new Date("2026-05-19T20:30:00Z");
 let activeImageIndex = 0;
 let imageIntervalId = null;
+let countdownIntervalId = null;
+
+function unlockPage() {
+  document.body.classList.remove("is-locked");
+
+  if (countdownOverlay) {
+    countdownOverlay.remove();
+  }
+}
+
+function formatCountdownPart(value, singular, plural) {
+  return `${value} ${value === 1 ? singular : plural}`;
+}
+
+function updateCountdown() {
+  if (!countdownOverlay || !remainingTimeElement) {
+    return;
+  }
+
+  const remaining = countdownUnlockAt.getTime() - Date.now();
+
+  if (remaining <= 0) {
+    unlockPage();
+
+    if (countdownIntervalId) {
+      window.clearInterval(countdownIntervalId);
+      countdownIntervalId = null;
+    }
+
+    return;
+  }
+
+  const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+  const seconds = Math.floor((remaining / 1000) % 60);
+
+  remainingTimeElement.textContent = [
+    formatCountdownPart(days, "Tag", "Tage"),
+    formatCountdownPart(hours, "Std.", "Std."),
+    formatCountdownPart(minutes, "Min.", "Min."),
+    formatCountdownPart(seconds, "Sek.", "Sek."),
+  ].join(", ");
+}
+
+if (unlockDateElement) {
+  unlockDateElement.textContent = countdownUnlockAt.toLocaleString("de-DE", {
+    dateStyle: "full",
+    timeStyle: "short",
+  });
+}
+
+if (countdownOverlay && remainingTimeElement) {
+  updateCountdown();
+  countdownIntervalId = window.setInterval(updateCountdown, 1000);
+}
 
 function showBackgroundImage(index) {
   activeImageIndex = (index + backgroundImages.length) % backgroundImages.length;
