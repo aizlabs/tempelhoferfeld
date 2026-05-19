@@ -6,6 +6,7 @@ const consentCheckbox = document.querySelector('[name="consent"]');
 const previousImageButton = document.querySelector("[data-prev-image]");
 const nextImageButton = document.querySelector("[data-next-image]");
 const imageDots = Array.from(document.querySelectorAll("[data-image-dot]"));
+const landingPage = document.querySelector(".landing-page");
 const countdownOverlay = document.querySelector("[data-countdown-overlay]");
 const unlockDateElement = document.querySelector("[data-unlock-date]");
 const remainingTimeElement = document.querySelector("[data-remaining-time]");
@@ -17,6 +18,11 @@ let countdownIntervalId = null;
 
 function unlockPage() {
   document.body.classList.remove("is-locked");
+
+  if (landingPage) {
+    landingPage.inert = false;
+    landingPage.removeAttribute("aria-hidden");
+  }
 
   if (countdownOverlay) {
     countdownOverlay.remove();
@@ -138,6 +144,10 @@ imageDots.forEach((dot) => {
 
 if (newsletterDialog && openNewsletterButton) {
   openNewsletterButton.addEventListener("click", () => {
+    if (document.body.classList.contains("is-locked")) {
+      return;
+    }
+
     newsletterDialog.showModal();
   });
 }
