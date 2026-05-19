@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/cdn-image/*"
+  to = "/.netlify/images?url=/:splat"
+  status = 200
