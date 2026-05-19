@@ -10,8 +10,12 @@ const landingPage = document.querySelector(".landing-page");
 const countdownOverlay = document.querySelector("[data-countdown-overlay]");
 const unlockDateElement = document.querySelector("[data-unlock-date]");
 const remainingTimeElement = document.querySelector("[data-remaining-time]");
+const countdownDaysElement = document.querySelector("[data-countdown-days]");
+const countdownHoursElement = document.querySelector("[data-countdown-hours]");
+const countdownMinutesElement = document.querySelector("[data-countdown-minutes]");
+const countdownSecondsElement = document.querySelector("[data-countdown-seconds]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const countdownUnlockAt = new Date("2026-05-19T20:40:00Z");
+const countdownUnlockAt = new Date("2026-05-20T08:00:00Z");
 let activeImageIndex = 0;
 let imageIntervalId = null;
 let countdownIntervalId = null;
@@ -56,6 +60,22 @@ function updateCountdown() {
   const minutes = Math.floor((remaining / (1000 * 60)) % 60);
   const seconds = Math.floor((remaining / 1000) % 60);
 
+  if (countdownDaysElement) {
+    countdownDaysElement.textContent = String(days);
+  }
+
+  if (countdownHoursElement) {
+    countdownHoursElement.textContent = String(hours).padStart(2, "0");
+  }
+
+  if (countdownMinutesElement) {
+    countdownMinutesElement.textContent = String(minutes).padStart(2, "0");
+  }
+
+  if (countdownSecondsElement) {
+    countdownSecondsElement.textContent = String(seconds).padStart(2, "0");
+  }
+
   remainingTimeElement.textContent = [
     formatCountdownPart(days, "Tag", "Tage"),
     formatCountdownPart(hours, "Std.", "Std."),
@@ -65,6 +85,7 @@ function updateCountdown() {
 }
 
 if (unlockDateElement) {
+  unlockDateElement.setAttribute("datetime", countdownUnlockAt.toISOString());
   unlockDateElement.textContent = countdownUnlockAt.toLocaleString("de-DE", {
     dateStyle: "full",
     timeStyle: "short",

@@ -50,11 +50,30 @@
 
   <div class="countdown-overlay" data-countdown-overlay role="dialog" aria-modal="true" aria-labelledby="countdown-title">
     <div class="countdown-modal">
+      <div class="countdown-icon" aria-hidden="true"></div>
       <p class="countdown-eyebrow">Demnächst verfügbar</p>
-      <h2 id="countdown-title">Die Seite wird aktiviert am</h2>
-      <p class="countdown-unlock-date" data-unlock-date></p>
+      <h2 id="countdown-title">Diese Seite wird aktiviert am</h2>
+      <time class="countdown-unlock-date" data-unlock-date></time>
       <p class="countdown-copy">Verbleibende Zeit</p>
-      <p class="countdown-time" data-remaining-time aria-live="polite"></p>
+      <div class="countdown-units" aria-hidden="true">
+        <div class="countdown-unit">
+          <span data-countdown-days>0</span>
+          <small>Tage</small>
+        </div>
+        <div class="countdown-unit">
+          <span data-countdown-hours>0</span>
+          <small>Std.</small>
+        </div>
+        <div class="countdown-unit">
+          <span data-countdown-minutes>0</span>
+          <small>Min.</small>
+        </div>
+        <div class="countdown-unit">
+          <span data-countdown-seconds>0</span>
+          <small>Sek.</small>
+        </div>
+      </div>
+      <p class="countdown-status" data-remaining-time aria-live="polite"></p>
     </div>
   </div>
 
